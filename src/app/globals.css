@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #080d12;
+  --color-paper: #fffcf8;
+  --color-sun: #ffbf00;
+  --color-rose: #ff4757;
+  --color-sea: #00d2d3;
+  --color-mist: #e8f1ef;
+  --color-panel: rgba(255, 252, 248, 0.08);
+  --color-line: rgba(255, 252, 248, 0.12);
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 184, 79, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(125, 211, 199, 0.16), transparent 24%),
+    linear-gradient(180deg, #12202a 0%, #0f1720 35%, #101b24 100%);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(255, 184, 79, 0.3);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 239, 0.11) 0%,
+    rgba(255, 248, 239, 0.05) 100%
+  );
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.page-shell {
+  margin-inline: auto;
+  width: min(1180px, calc(100% - 1.5rem));
+}
+
+.eyebrow {
+  color: var(--color-sea);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 248, 239, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 248, 239, 0.03) 1px, transparent 1px);
+  background-position: center;
+  background-size: 36px 36px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-muted {
+  color: rgba(255, 248, 239, 0.72);
+}
